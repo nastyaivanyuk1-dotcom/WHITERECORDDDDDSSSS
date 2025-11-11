@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedWave Studio - Студия звукозаписи</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* 3D навигация */
+        .navbar {
+            background: linear-gradient(135deg, #ff0000, #8b0000);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+            box-shadow: 0 5px 25px rgba(255, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            transform: translateZ(20px);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .nav-links a:hover {
+            color: #000;
+            transform: translateY(-2px) translateZ(10px);
+        }
+
+        /* 3D Hero секция */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(45deg, #000 0%, #8b0000 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            transform-style: preserve-3d;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(255,0,0,0.5);
+            transform: translateZ(50px);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            transform: translateZ(30px);
+        }
+
+        /* 3D элементы */
+        .cube {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #ff0000, #8b0000);
+            animation: float 6s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+
+        .cube:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .cube:nth-child(2) {
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .cube:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+            50% { transform: translateY(-20px) rotateX(180deg) rotateY(180deg); }
+        }
+
+        /* Секции */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #ff0000;
+            text-shadow: 2px 2px 4px rgba(255,0,0,0.3);
+            transform: translateZ(20px);
+        }
+
+        /* Карточки товаров */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            perspective: 1000px;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #1a1a1a, #333);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid #ff0000;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.4);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,0,0,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+
+        .product-card:hover::before {
+            transform: rotate(45deg) translate(50%, 50%);
+        }
+
+        .product-name {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            transform: translateZ(30px);
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            color: #ff0000;
+            font-weight: bold;
+            transform: translateZ(20px);
+        }
+
+        /* Статьи */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: linear-gradient(135deg, #1a1a1a, #333);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px) rotateY(5deg);
+            border-color: #ff0000;
+        }
+
+        .article-title {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            transform: translateZ(20px);
+        }
+
+        .article-excerpt {
+            color: #ccc;
+            line-height: 1.6;
+            transform: translateZ(15px);
+        }
+
+        /* Кнопки */
+        .btn {
+            background: linear-gradient(45deg, #ff0000, #8b0000);
+            color: #fff;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) translateZ(10px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+
+        /* Футер */
+        .footer {
+            background: linear-gradient(135deg, #000, #8b0000);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">REDWAVE</div>
+            <div class="nav-links">
+                <a href="#articles">Статьи</a>
+                <a href="#products">Услуги</a>
+                <a href="#contact">Контакты</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero секция -->
+    <section class="hero">
+        <div class="cube"></div>
+        <div class="cube"></div>
+        <div class="cube"></div>
+        <div class="hero-content">
+            <h1>REDWAVE STUDIO</h1>
+            <p>Профессиональная запись и сведение</p>
+            <a href="#products" class="btn">Наши услуги</a>
+        </div>
+    </section>
+
+    <!-- Раздел товаров -->
+    <section id="products" class="section">
+        <h2 class="section-title">Наши Услуги</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <h3 class="product-name">Запись (1 час)</h3>
+                <div class="product-price">1 500 ₽</div>
+            </div>
+            <div class="product-card">
+                <h3 class="product-name">Сведение + Мастеринг</h3>
+                <div class="product-price">от 4000 ₽</div>
+            </div>
+            <div class="product-card">
+                <h3 class="product-name">Обложка</h3>
+                <div class="product-price">от 1500 ₽</div>
+            </div>
+            <div class="product-card">
+                <h3 class="product-name">Ручной тюн</h3>
+                <div class="product-price">от 1500 ₽</div>
+            </div>
+            <div class="product-card">
+                <h3 class="product-name">Создание Аранжировок</h3>
+                <div class="product-price">от 10 000 ₽</div>
+            </div>
+            <div class="product-card">
+                <h3 class="product-name">Трек под ключ</h3>
+                <div class="product-price">от 20 000 ₽</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Раздел статей -->
+    <section id="articles" class="section">
+        <h2 class="section-title">Статьи о Музыке</h2>
+        <div class="articles-grid">
+            <div class="article-card">
+                <h3 class="article-title">Секреты качественного сведения</h3>
+                <p class="article-excerpt">Узнайте о профессиональных техниках сведения, которые используют лучшие звукорежиссеры...</p>
+            </div>
+            <div class="article-card">
+                <h3 class="article-title">Как выбрать микрофон для вокала</h3>
+                <p class="article-excerpt">Полное руководство по выбору микрофона для разных типов вокала и стилей музыки...</p>
+            </div>
+            <div class="article-card">
+                <h3 class="article-title">Тренды в музыке 2024</h3>
+                <p class="article-excerpt">Обзор современных тенденций в звукозаписи и музыкальной индустрии...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <p>© 2024 REDWAVE STUDIO. Все права защищены.</p>
+        <p>Телефон: +7 (999) 123-45-67 | Email: info@redwave.ru</p>
+    </footer>
+
+    <script>
+        // 3D эффекты для карточек
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.product-card, .article-card');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateY = (x - centerX) / 25;
+                const rotateX = (centerY - y) / 25;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+            });
+        });
+
+        // Анимация появления элементов при скролле
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.product-card, .article-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
